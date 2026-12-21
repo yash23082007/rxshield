@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T10:17:41.214743+00:00",
+  "generated_at": "2026-12-21T10:42:31.025641+00:00",
   "endpoint": "/api/verify",
   "health": {
     "status": "ok",
@@ -17,9 +17,9 @@
     "f1": 1.0,
     "false_positive_rate": 0.0,
     "abstention_rate": 1.0,
-    "p50_ms": 5.08,
-    "p95_ms": 10.35,
-    "partial": 5
+    "p50_ms": 481.92,
+    "p95_ms": 3548.57,
+    "partial": 7
   },
   "results": [
     {
@@ -33,7 +33,7 @@
         "Warfarin + Ibuprofen"
       ],
       "passed": true,
-      "latency_ms": 30.33,
+      "latency_ms": 3.78,
       "evidence_sources": [
         "openfda"
       ],
@@ -50,7 +50,7 @@
         "Warfarin + Aspirin"
       ],
       "passed": true,
-      "latency_ms": 7.41,
+      "latency_ms": 3118.1,
       "evidence_sources": [
         "openfda"
       ],
@@ -67,7 +67,7 @@
         "Sildenafil + Nitroglycerin"
       ],
       "passed": true,
-      "latency_ms": 8.85,
+      "latency_ms": 3975.09,
       "evidence_sources": [
         "openfda"
       ],
@@ -84,7 +84,7 @@
         "Lisinopril + Spironolactone"
       ],
       "passed": true,
-      "latency_ms": 6.6,
+      "latency_ms": 990.95,
       "evidence_sources": [
         "openfda"
       ],
@@ -101,7 +101,7 @@
         "Tramadol + Sertraline"
       ],
       "passed": true,
-      "latency_ms": 10.35,
+      "latency_ms": 1750.37,
       "evidence_sources": [
         "openfda"
       ],
@@ -118,7 +118,7 @@
         "Simvastatin + Clarithromycin"
       ],
       "passed": true,
-      "latency_ms": 4.44,
+      "latency_ms": 1410.46,
       "evidence_sources": [
         "openfda"
       ],
@@ -135,7 +135,7 @@
         "Apixaban + Rifampin"
       ],
       "passed": true,
-      "latency_ms": 6.08,
+      "latency_ms": 1373.01,
       "evidence_sources": [
         "openfda"
       ],
@@ -152,7 +152,7 @@
         "Sildenafil + Riociguat"
       ],
       "passed": true,
-      "latency_ms": 6.5,
+      "latency_ms": 1064.79,
       "evidence_sources": [
         "openfda"
       ],
@@ -169,7 +169,7 @@
         "Simvastatin + Erythromycin"
       ],
       "passed": true,
-      "latency_ms": 4.38,
+      "latency_ms": 1009.22,
       "evidence_sources": [
         "openfda"
       ],
@@ -186,7 +186,7 @@
         "Warfarin + Naproxen"
       ],
       "passed": true,
-      "latency_ms": 5.71,
+      "latency_ms": 1168.52,
       "evidence_sources": [
         "openfda"
       ],
@@ -203,7 +203,7 @@
         "Duplicate acetaminophen"
       ],
       "passed": true,
-      "latency_ms": 6.22,
+      "latency_ms": 2.58,
       "evidence_sources": [
         "openfda"
       ],
@@ -223,7 +223,7 @@
         "Duplicate acetaminophen"
       ],
       "passed": true,
-      "latency_ms": 3.92,
+      "latency_ms": 323.76,
       "evidence_sources": [
         "openfda"
       ],
@@ -240,7 +240,7 @@
         "Duplicate ibuprofen"
       ],
       "passed": true,
-      "latency_ms": 6.13,
+      "latency_ms": 319.3,
       "evidence_sources": [
         "openfda"
       ],
@@ -257,7 +257,7 @@
         "Duplicate ibuprofen"
       ],
       "passed": true,
-      "latency_ms": 5.27,
+      "latency_ms": 641.18,
       "evidence_sources": [
         "openfda"
       ],
@@ -269,16 +269,16 @@
         "naproxen"
       ],
       "expected": "duplicate",
-      "status": "reviewed",
+      "status": "partial",
       "detected": [
         "Duplicate naproxen"
       ],
       "passed": true,
-      "latency_ms": 4.54,
-      "evidence_sources": [
-        "openfda"
-      ],
-      "warnings": []
+      "latency_ms": 655.7,
+      "evidence_sources": [],
+      "warnings": [
+        "No matching label excerpt found for Duplicate naproxen. See the rule source."
+      ]
     },
     {
       "inputs": [
@@ -291,7 +291,7 @@
         "Duplicate acetaminophen"
       ],
       "passed": true,
-      "latency_ms": 5.51,
+      "latency_ms": 2.02,
       "evidence_sources": [
         "openfda"
       ],
@@ -305,16 +305,16 @@
         "warfarin"
       ],
       "expected": "duplicate",
-      "status": "reviewed",
+      "status": "partial",
       "detected": [
         "Duplicate warfarin"
       ],
       "passed": true,
-      "latency_ms": 5.86,
-      "evidence_sources": [
-        "openfda"
-      ],
-      "warnings": []
+      "latency_ms": 640.08,
+      "evidence_sources": [],
+      "warnings": [
+        "No matching label excerpt found for Duplicate warfarin. See the rule source."
+      ]
     },
     {
       "inputs": [
@@ -327,7 +327,7 @@
         "Duplicate dextromethorphan"
       ],
       "passed": true,
-      "latency_ms": 4.25,
+      "latency_ms": 5.12,
       "evidence_sources": [
         "openfda"
       ],
@@ -346,7 +346,7 @@
         "Duplicate doxylamine"
       ],
       "passed": true,
-      "latency_ms": 4.8,
+      "latency_ms": 2.57,
       "evidence_sources": [
         "openfda"
       ],
@@ -365,7 +365,7 @@
         "Duplicate acetaminophen"
       ],
       "passed": true,
-      "latency_ms": 7.08,
+      "latency_ms": 1316.91,
       "evidence_sources": [
         "openfda"
       ],
@@ -383,7 +383,7 @@
       "status": "reviewed",
       "detected": [],
       "passed": true,
-      "latency_ms": 4.0,
+      "latency_ms": 2.1,
       "evidence_sources": [],
       "warnings": []
     },
@@ -396,7 +396,7 @@
       "status": "reviewed",
       "detected": [],
       "passed": true,
-      "latency_ms": 4.89,
+      "latency_ms": 3548.57,
       "evidence_sources": [],
       "warnings": []
     },
@@ -409,7 +409,7 @@
       "status": "reviewed",
       "detected": [],
       "passed": true,
-      "latency_ms": 6.51,
+      "latency_ms": 1047.45,
       "evidence_sources": [],
       "warnings": []
     },
@@ -422,7 +422,7 @@
       "status": "reviewed",
       "detected": [],
       "passed": true,
-      "latency_ms": 3.86,
+      "latency_ms": 3.01,
       "evidence_sources": [],
       "warnings": []
     },
@@ -435,7 +435,7 @@
       "status": "reviewed",
       "detected": [],
       "passed": true,
-      "latency_ms": 3.92,
+      "latency_ms": 2.02,
       "evidence_sources": [],
       "warnings": []
     },
@@ -448,7 +448,7 @@
       "status": "needs_review",
       "detected": [],
       "passed": true,
-      "latency_ms": 3.94,
+      "latency_ms": 1.43,
       "evidence_sources": [],
       "warnings": [
         "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
@@ -463,7 +463,7 @@
       "status": "needs_review",
       "detected": [],
       "passed": true,
-      "latency_ms": 4.2,
+      "latency_ms": 1.29,
       "evidence_sources": [],
       "warnings": [
         "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
@@ -478,7 +478,7 @@
       "status": "needs_review",
       "detected": [],
       "passed": true,
-      "latency_ms": 2.68,
+      "latency_ms": 1.37,
       "evidence_sources": [],
       "warnings": [
         "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
@@ -493,7 +493,7 @@
       "status": "needs_review",
       "detected": [],
       "passed": true,
-      "latency_ms": 2.65,
+      "latency_ms": 2.35,
       "evidence_sources": [],
       "warnings": [
         "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
@@ -508,7 +508,7 @@
       "status": "needs_review",
       "detected": [],
       "passed": true,
-      "latency_ms": 2.67,
+      "latency_ms": 2.7,
       "evidence_sources": [],
       "warnings": [
         "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
