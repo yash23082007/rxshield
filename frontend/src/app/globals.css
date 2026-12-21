@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #17233b;
+  --color-paper: #f6f7fb;
+  --color-card: #ffffff;
+  --color-brand: #0f6b5c;
+  --color-brand-dark: #0b5147;
+  --color-warn: #b45309;
+  --color-danger: #b91c1c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(15, 107, 92, 0.12), transparent 60%),
+    radial-gradient(900px 420px at -10% 10%, rgba(180, 83, 9, 0.08), transparent 55%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
