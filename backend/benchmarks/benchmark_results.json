@@ -1,0 +1,518 @@
+{
+  "generated_at": "2026-12-21T10:17:41.214743+00:00",
+  "endpoint": "/api/verify",
+  "health": {
+    "status": "ok",
+    "services": {
+      "rxnorm": "live",
+      "openfda": "live"
+    }
+  },
+  "scope": "Synthetic rule and gate checks. Low confidence supplied, no image recognition measured.",
+  "metrics": {
+    "cases": 30,
+    "passed": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "abstention_rate": 1.0,
+    "p50_ms": 5.08,
+    "p95_ms": 10.35,
+    "partial": 5
+  },
+  "results": [
+    {
+      "inputs": [
+        "warfarin",
+        "Advil"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Warfarin + Ibuprofen"
+      ],
+      "passed": true,
+      "latency_ms": 30.33,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "aspirin",
+        "warfarin"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Warfarin + Aspirin"
+      ],
+      "passed": true,
+      "latency_ms": 7.41,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "sildenafil",
+        "nitroglycerin"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Sildenafil + Nitroglycerin"
+      ],
+      "passed": true,
+      "latency_ms": 8.85,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "lisinopril",
+        "spironolactone"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Lisinopril + Spironolactone"
+      ],
+      "passed": true,
+      "latency_ms": 6.6,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "tramadol",
+        "sertraline"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Tramadol + Sertraline"
+      ],
+      "passed": true,
+      "latency_ms": 10.35,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "simvastatin",
+        "clarithromycin"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Simvastatin + Clarithromycin"
+      ],
+      "passed": true,
+      "latency_ms": 4.44,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "apixaban",
+        "rifampin"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Apixaban + Rifampin"
+      ],
+      "passed": true,
+      "latency_ms": 6.08,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "sildenafil",
+        "riociguat"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Sildenafil + Riociguat"
+      ],
+      "passed": true,
+      "latency_ms": 6.5,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "simvastatin",
+        "erythromycin"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Simvastatin + Erythromycin"
+      ],
+      "passed": true,
+      "latency_ms": 4.38,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "warfarin",
+        "naproxen"
+      ],
+      "expected": "interaction",
+      "status": "reviewed",
+      "detected": [
+        "Warfarin + Naproxen"
+      ],
+      "passed": true,
+      "latency_ms": 5.71,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "Tylenol Extra Strength",
+        "NyQuil Cold & Flu"
+      ],
+      "expected": "duplicate",
+      "status": "partial",
+      "detected": [
+        "Duplicate acetaminophen"
+      ],
+      "passed": true,
+      "latency_ms": 6.22,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": [
+        "Local match for Tylenol Extra Strength. Confirm the ingredients on the package.",
+        "Local match for NyQuil Cold & Flu. Confirm the ingredients on the package."
+      ]
+    },
+    {
+      "inputs": [
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "expected": "duplicate",
+      "status": "reviewed",
+      "detected": [
+        "Duplicate acetaminophen"
+      ],
+      "passed": true,
+      "latency_ms": 3.92,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "Advil",
+        "ibuprofen"
+      ],
+      "expected": "duplicate",
+      "status": "reviewed",
+      "detected": [
+        "Duplicate ibuprofen"
+      ],
+      "passed": true,
+      "latency_ms": 6.13,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "Motrin",
+        "Advil"
+      ],
+      "expected": "duplicate",
+      "status": "reviewed",
+      "detected": [
+        "Duplicate ibuprofen"
+      ],
+      "passed": true,
+      "latency_ms": 5.27,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "Aleve",
+        "naproxen"
+      ],
+      "expected": "duplicate",
+      "status": "reviewed",
+      "detected": [
+        "Duplicate naproxen"
+      ],
+      "passed": true,
+      "latency_ms": 4.54,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "Tylenol Extra Strength",
+        "paracetamol"
+      ],
+      "expected": "duplicate",
+      "status": "partial",
+      "detected": [
+        "Duplicate acetaminophen"
+      ],
+      "passed": true,
+      "latency_ms": 5.51,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": [
+        "Local match for Tylenol Extra Strength. Confirm the ingredients on the package."
+      ]
+    },
+    {
+      "inputs": [
+        "Coumadin",
+        "warfarin"
+      ],
+      "expected": "duplicate",
+      "status": "reviewed",
+      "detected": [
+        "Duplicate warfarin"
+      ],
+      "passed": true,
+      "latency_ms": 5.86,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "NyQuil Cold & Flu",
+        "dextromethorphan"
+      ],
+      "expected": "duplicate",
+      "status": "partial",
+      "detected": [
+        "Duplicate dextromethorphan"
+      ],
+      "passed": true,
+      "latency_ms": 4.25,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": [
+        "Local match for NyQuil Cold & Flu. Confirm the ingredients on the package."
+      ]
+    },
+    {
+      "inputs": [
+        "NyQuil Cold & Flu",
+        "doxylamine"
+      ],
+      "expected": "duplicate",
+      "status": "partial",
+      "detected": [
+        "Duplicate doxylamine"
+      ],
+      "passed": true,
+      "latency_ms": 4.8,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": [
+        "Local match for NyQuil Cold & Flu. Confirm the ingredients on the package."
+      ]
+    },
+    {
+      "inputs": [
+        "Tylenol Extra Strength",
+        "DayQuil Cold & Flu"
+      ],
+      "expected": "duplicate",
+      "status": "partial",
+      "detected": [
+        "Duplicate acetaminophen"
+      ],
+      "passed": true,
+      "latency_ms": 7.08,
+      "evidence_sources": [
+        "openfda"
+      ],
+      "warnings": [
+        "Local match for Tylenol Extra Strength. Confirm the ingredients on the package.",
+        "Local match for DayQuil Cold & Flu. Confirm the ingredients on the package."
+      ]
+    },
+    {
+      "inputs": [
+        "cetirizine",
+        "acetaminophen"
+      ],
+      "expected": "control",
+      "status": "reviewed",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 4.0,
+      "evidence_sources": [],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "loratadine",
+        "metformin"
+      ],
+      "expected": "control",
+      "status": "reviewed",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 4.89,
+      "evidence_sources": [],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "amlodipine",
+        "loratadine"
+      ],
+      "expected": "control",
+      "status": "reviewed",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 6.51,
+      "evidence_sources": [],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "ibuprofen",
+        "cetirizine"
+      ],
+      "expected": "control",
+      "status": "reviewed",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 3.86,
+      "evidence_sources": [],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "metformin",
+        "acetaminophen"
+      ],
+      "expected": "control",
+      "status": "reviewed",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 3.92,
+      "evidence_sources": [],
+      "warnings": []
+    },
+    {
+      "inputs": [
+        "warfarin",
+        "Advil"
+      ],
+      "expected": "abstain",
+      "status": "needs_review",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 3.94,
+      "evidence_sources": [],
+      "warnings": [
+        "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
+      ]
+    },
+    {
+      "inputs": [
+        "acetaminophen",
+        "paracetamol"
+      ],
+      "expected": "abstain",
+      "status": "needs_review",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 4.2,
+      "evidence_sources": [],
+      "warnings": [
+        "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
+      ]
+    },
+    {
+      "inputs": [
+        "simvastatin",
+        "clarithromycin"
+      ],
+      "expected": "abstain",
+      "status": "needs_review",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 2.68,
+      "evidence_sources": [],
+      "warnings": [
+        "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
+      ]
+    },
+    {
+      "inputs": [
+        "Advil",
+        "naproxen"
+      ],
+      "expected": "abstain",
+      "status": "needs_review",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 2.65,
+      "evidence_sources": [],
+      "warnings": [
+        "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
+      ]
+    },
+    {
+      "inputs": [
+        "sildenafil",
+        "nitroglycerin"
+      ],
+      "expected": "abstain",
+      "status": "needs_review",
+      "detected": [],
+      "passed": true,
+      "latency_ms": 2.67,
+      "evidence_sources": [],
+      "warnings": [
+        "UNCERTAIN — MANUAL CONFIRMATION REQUIRED"
+      ]
+    }
+  ]
+}
