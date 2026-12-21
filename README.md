@@ -67,6 +67,27 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run dev
 `NEXT_PUBLIC_API_URL` is inlined into the client bundle at build time — set it to an
 address reachable from the **browser**, not the compose-internal hostname.
 
+## Deployxa deployment
+
+Deployxa runs Docker images directly — no platform-specific config needed.
+
+1. Push this repo to GitHub (done: `main`).
+2. In Deployxa, create two services from the same repo:
+   - **backend**: Dockerfile `backend/Dockerfile`, port `8000`
+   - **frontend**: Dockerfile `frontend/Dockerfile`, port `3000`
+3. Set env vars on the **backend** service:
+   - `GEMINI_API_KEY` *(optional — enables remote OCR; presets/manual entry work without it)*
+   - `OPENFDA_API_KEY` *(optional — raises openFDA rate limits)*
+   - `CORS_ORIGINS` — set to the frontend's public URL, e.g. `https://rxshield-frontend.<your-domain>`
+4. Set build arg on the **frontend** service:
+   - `NEXT_PUBLIC_API_URL=https://<backend-public-url>` (baked into the bundle at
+     build time — must be the browser-reachable backend URL, not an internal one)
+5. Health check: `GET /health` on the backend returns
+   `{"status":"ok","services":{"rxnorm":"live","openfda":"live"}}`.
+
+Alternatively, deploy the whole stack with `docker compose up -d --build` on any
+Docker host.
+
 ## Endpoints
 
 | Method | Path | Purpose |
