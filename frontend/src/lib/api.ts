@@ -1,5 +1,16 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "https://rxshield-api1.deployxa.online";
+const LOCAL_API = "http://127.0.0.1:8000";
+const DEPLOYED_API = "https://rxshield-api1.deployxa.online";
+
+// Resolve at runtime so build-time env vars can never point the deployed
+// bundle at localhost. Local dev (localhost/127.0.0.1) uses the local API;
+// every other host uses the deployed backend.
+function resolveApiUrl(): string {
+  if (typeof window === "undefined") return DEPLOYED_API;
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1" ? LOCAL_API : DEPLOYED_API;
+}
+
+const API_URL = resolveApiUrl();
 
 export type MedicationField = "name" | "dosage" | "frequency";
 
