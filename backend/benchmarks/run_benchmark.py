@@ -72,7 +72,7 @@ def summarize(rows: list[dict]) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default=os.getenv("API_BASE_URL", "http://127.0.0.1:8765"))
+    parser.add_argument("--url", default=os.getenv("API_BASE_URL", "http://127.0.0.1:8000"))
     args = parser.parse_args()
     cases = json.loads((HERE / "test_cases.json").read_text(encoding="utf-8"))
     with httpx.Client(base_url=args.url, timeout=60) as client:

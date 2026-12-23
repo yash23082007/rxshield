@@ -23,6 +23,13 @@ export default function SafetyFindings({ report }: { report: Report }) {
           </div>
           <h3>{item.title}</h3>
           <p className={styles.products}>{item.medications.join(" · ")}</p>
+          <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-teal-800">
+            {item.ingredients.map((ingredient) => {
+              const id = report.normalized.find((med) => med.ingredient_rxcuis[ingredient])
+                ?.ingredient_rxcuis[ingredient];
+              return id && <span key={ingredient}>{ingredient} · RxCUI {id}</span>;
+            })}
+          </div>
           <p>{item.mechanism}</p>
           <p className={styles.action}>{item.action}</p>
           {item.evidence.length > 0 && (

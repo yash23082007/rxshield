@@ -41,50 +41,36 @@ export default function Home() {
   useEffect(() => {
     fetchPresets()
       .then(setPresets)
-      .catch(() => setPresets([]));
+      .catch(() => setError("Could not load demo presets. Check the API connection and refresh."));
   }, []);
 
   const update = useCallback((index: number, patch: Partial<Medication>) => {
+    setReport(null);
+    setError("");
     setMedications((list) =>
-      list.map((med, i) => (i === index ? { ...med, ...patch } : med)),
+      list.map((med, i) => (i === index ? { ...med, ...patch, confirmed: false } : med)),
     );
   }, []);
 
   function loadPreset(preset: Preset) {
-    setMedications(
-      preset.medications.map((med) => ({
-        name: med.name,
-        dosage: med.dosage ?? "",
-        frequency: med.frequency ?? "",
-        confidence: med.confidence ?? 1,
-        confirmed: med.confirmed ?? false,
-        field_confidence: med.field_confidence,
-      })),
-    );
+    setMedications(preset.medications);
+    setExtractionMs(0);
     setReport(null);
     setError("");
+    if (!preset.medications.some(isUncertain)) void runCheck(preset.medications, 0);
   }
 
   async function onUpload(file: File | undefined) {
-    if (!file) return;
+    if (!file || busy) return;
+    setReport(null);
     setBusy("extract");
     setError("");
     try {
       const result = await extractImage(file);
-      setExtractionMs(result.extraction_ms);
       if (result.medications.length) {
-        setMedications(
-          result.medications.map((med) => ({
-            name: med.name,
-            dosage: med.dosage ?? "",
-            frequency: med.frequency ?? "",
-            confidence: med.confidence ?? 1,
-            confirmed: med.confirmed ?? false,
-            field_confidence: med.field_confidence,
-          })),
-        );
-      }
-      if (result.message) setError(result.message);
+        setExtractionMs(result.extraction_ms);
+        setMedications(result.medications);
+      } else setError(result.message);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Extraction failed.");
     } finally {
@@ -93,16 +79,18 @@ export default function Home() {
     }
   }
 
-  async function runCheck() {
-    const list = medications.filter((med) => med.name.trim());
+  async function runCheck(entries = medications, elapsed = extractionMs) {
+    const list = entries.filter((med) => med.name.trim());
+    if (entries.some(isUncertain)) return;
     if (!list.length) {
       setError("Add at least one medication name.");
       return;
     }
     setBusy("verify");
+    setReport(null);
     setError("");
     try {
-      setReport(await verify(list, extractionMs));
+      setReport(await verify(list, elapsed));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Verification failed.");
     } finally {
@@ -110,11 +98,18 @@ export default function Home() {
     }
   }
 
-  const needsReview = medications.some((med) => med.name.trim() && isUncertain(med));
+  const needsReview = medications.some(isUncertain);
+
+  function replaceList(list: Medication[]) {
+    setMedications(list.length ? list : [{ ...blank }]);
+    if (!list.length) setExtractionMs(0);
+    setReport(null);
+    setError("");
+  }
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-6 px-4 py-6 lg:px-8">
-      <header className="flex items-start justify-between gap-4">
+      <header className="flex items-center justify-between gap-4">
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-teal-800">
             <Pill size={16} aria-hidden /> RxShield prototype
@@ -127,19 +122,24 @@ export default function Home() {
             screen a limited rule set, and quote openFDA label evidence.
           </p>
         </div>
-        <MedicineArt />
+        <div className="hidden shrink-0 md:block"><MedicineArt /></div>
       </header>
 
       <DisclaimerBanner />
 
       <section className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col gap-4">
+        <fieldset disabled={!!busy} className="flex min-w-0 flex-col gap-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <ScanLine size={19} aria-hidden /> Your medication list
             </h2>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-teal-300 bg-teal-50/50 p-3"
+              onDragOver={(event) => event.preventDefault()}
+              onDrop={(event) => {
+                event.preventDefault();
+                void onUpload(event.dataTransfer.files[0]);
+              }}>
               <input
                 ref={fileRef}
                 type="file"
@@ -161,7 +161,7 @@ export default function Home() {
                 Upload label photo
               </button>
               <span className="text-xs text-slate-500">
-                JPEG, PNG or WebP up to 8 MB.
+                Or drop a JPEG, PNG or WebP here. Up to 8 MB.
               </span>
             </div>
 
@@ -191,7 +191,7 @@ export default function Home() {
               {medications.map((med, index) => (
                 <li
                   key={index}
-                  className="grid grid-cols-[1fr_auto] items-end gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-[2fr_1fr_1fr_auto]"
+                  className="grid grid-cols-2 items-end gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-[1.6fr_1fr_1.2fr_auto] [&_label]:min-w-0"
                 >
                   <label className="text-xs font-medium text-slate-600">
                     Name
@@ -199,6 +199,19 @@ export default function Home() {
                       className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                       placeholder="e.g. warfarin"
                       value={med.name}
+                      maxLength={160}
+                      onPaste={(event) => {
+                        const names = event.clipboardData.getData("text").split(/[\r\n;,]+/).map((s) => s.trim()).filter(Boolean);
+                        if (names.length < 2) return;
+                        event.preventDefault();
+                        if (medications.length + names.length - 1 > 20) {
+                          setError("Review up to 20 medications at once.");
+                          return;
+                        }
+                        const next = [...medications];
+                        next.splice(index, 1, ...names.map((name) => ({ ...blank, name })));
+                        replaceList(next);
+                      }}
                       onChange={(e) => update(index, { name: e.target.value })}
                     />
                   </label>
@@ -207,6 +220,7 @@ export default function Home() {
                     <input
                       className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
                       placeholder="5 mg"
+                      maxLength={100}
                       value={med.dosage ?? ""}
                       onChange={(e) => update(index, { dosage: e.target.value })}
                     />
@@ -215,7 +229,8 @@ export default function Home() {
                     When
                     <input
                       className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
-                      placeholder="every morning"
+                      placeholder="Morning"
+                      maxLength={100}
                       value={med.frequency ?? ""}
                       onChange={(e) => update(index, { frequency: e.target.value })}
                     />
@@ -223,9 +238,7 @@ export default function Home() {
                   <button
                     type="button"
                     aria-label="Remove medication"
-                    onClick={() =>
-                      setMedications((list) => list.filter((_, i) => i !== index))
-                    }
+                    onClick={() => replaceList(medications.filter((_, i) => i !== index))}
                     className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
                   >
                     <Trash2 size={17} />
@@ -234,10 +247,11 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setMedications((list) => [...list, { ...blank }])}
+                disabled={medications.length >= 20}
+                onClick={() => replaceList([...medications, { ...blank }])}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
               >
                 <Plus size={15} /> Add medication
@@ -245,7 +259,7 @@ export default function Home() {
               <button
                 type="button"
                 disabled={busy !== null || needsReview}
-                onClick={runCheck}
+                onClick={() => void runCheck()}
                 title={needsReview ? "Resolve low-confidence entries first" : undefined}
                 className="ml-auto inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
@@ -263,10 +277,10 @@ export default function Home() {
             )}
           </div>
 
-          <ConfidenceGate medications={medications} onChange={setMedications} />
-        </div>
+          <ConfidenceGate medications={medications} onChange={replaceList} />
+        </fieldset>
 
-        <div className="flex flex-col gap-4">
+        <div aria-live="polite" className="flex min-w-0 flex-col gap-4 [overflow-wrap:anywhere]">
           {error && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
               {error}
@@ -316,11 +330,10 @@ export default function Home() {
             <section className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/60 p-10 text-center">
               <ScanLine size={36} className="text-slate-300" aria-hidden />
               <h2 className="mt-3 text-lg font-semibold text-slate-700">
-                Results appear here
+                {busy === "verify" ? "Checking medications…" : busy === "extract" ? "Reading label…" : "Results appear here"}
               </h2>
               <p className="mt-1 max-w-sm text-sm text-slate-500">
-                Add medications or load a preset, then run the check. Severity
-                cards cite openFDA label text verbatim with RxCUI identifiers.
+                Add medications or paste a list into the name field. Choose a preset to try a sample review.
               </p>
             </section>
           )}

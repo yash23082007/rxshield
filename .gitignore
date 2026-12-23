@@ -29,3 +29,12 @@ Thumbs.db
 .vscode/
 .vercel/
 .turbo/
+
+# Temp patch/diff artifacts
+*.patch
+*.diff
+
+# Large demo media (keep in Drive/releases, not git)
+demo_assets/*.mp4
+demo_assets/*.webm
+demo_assets/*.mp3
