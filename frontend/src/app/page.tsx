@@ -14,6 +14,7 @@ import MedicineArt from "@/components/MedicineArt";
 import ConfidenceGate, { isUncertain } from "@/components/ConfidenceGate";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
 import DailySchedule from "@/components/DailySchedule";
+import PharmacistBrief from "@/components/PharmacistBrief";
 import PipelineTrace from "@/components/PipelineTrace";
 import SafetyFindings from "@/components/SafetyFindings";
 import VoiceReadout from "@/components/VoiceReadout";
@@ -308,6 +309,7 @@ export default function Home() {
               <SafetyFindings report={report} />
               <DailySchedule report={report} />
               <VoiceReadout report={report} />
+              <PharmacistBrief report={report} />
               <PipelineTrace report={report} />
             </>
           ) : (

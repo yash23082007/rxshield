@@ -446,3 +446,110 @@
   margin: 0;
   font-size: 0.82rem;
 }
+
+.gateItemMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.scoreBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.scoreBars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.scoreBarRow {
+  display: grid;
+  grid-template-columns: 64px 1fr 44px;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.scoreBarTrack {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.scoreBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #0f6b5c;
+}
+
+.scoreBarFill[data-low="true"] {
+  background: #b45309;
+}
+
+.scoreBarValue {
+  text-align: right;
+  font-weight: 700;
+  color: #334155;
+}
+
+.brief {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+
+.brief > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  list-style: none;
+}
+
+.brief > summary::-webkit-details-marker {
+  display: none;
+}
+
+.briefBody {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.briefActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.6rem 0;
+}
+
+.briefButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+  background: #f8fafc;
+  color: #0f6b5c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+}
+
+.briefButton:hover {
+  background: #ecfdf5;
+  border-color: #0f6b5c;
+}
