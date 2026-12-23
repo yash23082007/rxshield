@@ -6,6 +6,8 @@ extractions, and cite **openFDA** label text verbatim with RxCUI identifiers.
 Bilingual (English/Hindi) speech readout included. Educational only — not medical
 advice.
 
+**[Live app](https://rxshield.deployxa.online)** · [API docs](https://rxshield-api1.deployxa.online/docs)
+
 ## Architecture
 
 ```mermaid
